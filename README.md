@@ -2,6 +2,10 @@ Box Android Browse SDK
 ==============
 This SDK enables the ability to easily browse through Box storage to pick a folder/file.
 
+Post-Quantum TLS
+--------------
+This SDK won't be updated for post-quantum key exchange. Box servers support the hybrid `X25519MLKEM768` key exchange group, but Android's built-in TLS provider doesn't offer it, so connections from this SDK fall back to classical key exchange and keep working. If your app needs `X25519MLKEM768`, install a [Conscrypt](https://github.com/google/conscrypt) release that prefers `X25519MLKEM768` as your app's top security provider, or set the TLS named groups yourself.
+
 Developer Setup
 --------------
 The SDK can be obtained by adding it as a maven dependency, cloning the source into your project, or by downloading one of the precompiled JARs from the releases page on GitHub.
